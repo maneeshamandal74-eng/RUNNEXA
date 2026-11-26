@@ -1,3 +1,4 @@
+
 name: Build RUNNEXA APK
 
 on:
@@ -28,11 +29,12 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build debug APK
+        working-directory: ./runnexa
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: runnexa-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: runnexa/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
